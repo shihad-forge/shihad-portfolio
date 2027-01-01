@@ -15,20 +15,32 @@ const projects = [
   {
     number: "01",
     name: "Personal Portfolio",
-    description: "A modern and responsive personal portfolio website.",
+    description:
+      "A modern and responsive personal portfolio website showcasing my skills and development journey.",
     tech: ["React", "CSS", "JavaScript"],
+    status: "Completed",
+    link: "",
+    github: "https://github.com/shihad-forge",
   },
   {
     number: "02",
-    name: "Task Manager",
-    description: "A task management application to organize daily work.",
-    tech: ["React", "Node.js", "MongoDB"],
+    name: "SREESHH - Luxury E-Commerce",
+    description:
+      "A premium full-stack e-commerce platform featuring product collections, shopping cart, wishlist, virtual try-on, checkout and admin dashboard.",
+    tech: ["React", "Node.js", "Express.js", "MongoDB"],
+    status: "Completed",
+    link: "https://sreeshh-store.vercel.app/",
+    github: "https://github.com/shihad-forge/sreeshh-store",
   },
   {
     number: "03",
-    name: "E-Commerce Website",
-    description: "An online shopping platform with cart and products.",
-    tech: ["MERN", "Express", "MongoDB"],
+    name: "NOBODY",
+    description:
+      "A real-time chat application featuring user authentication, messaging and a modern communication interface. Currently under development.",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO"],
+    status: "In Progress",
+    link: "",
+    github: "https://github.com/shihad-forge",
   },
 ];
 
@@ -65,6 +77,7 @@ function App() {
       <main className="main-content">
         <nav className="navbar">
           <span className="nav-logo">&lt;/&gt;</span>
+
           <div className="nav-links">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
@@ -99,6 +112,7 @@ function App() {
               <a href="#contact" className="btn-primary">
                 Let's Work Together ↗
               </a>
+
               <a href="#projects" className="btn-secondary">
                 View My Work
               </a>
@@ -108,7 +122,9 @@ function App() {
           <div className="terminal">
             <div className="terminal-header">
               <div className="terminal-dots">
-                <i></i><i></i><i></i>
+                <i></i>
+                <i></i>
+                <i></i>
               </div>
               shihad@portfolio ~
             </div>
@@ -129,12 +145,14 @@ function App() {
         <section className="stats-grid">
           <div className="stat-card">
             <h2>03<span>+</span></h2>
-            <p>Planned Projects</p>
+            <p>Featured Projects</p>
           </div>
+
           <div className="stat-card">
             <h2>08<span>+</span></h2>
             <p>Technologies</p>
           </div>
+
           <div className="stat-card">
             <h2>100<span>%</span></h2>
             <p>Passion to Learn</p>
@@ -163,13 +181,16 @@ function App() {
           <div className="section-heading">
             <span>02 / SELECTED WORK</span>
             <h2>Featured Projects</h2>
-            <p>Some of my development projects.</p>
+            <p>Projects I have built and currently developing.</p>
           </div>
 
           <div className="projects-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
-                <div className="project-number">{project.number}</div>
+                <div className="project-number">
+                  {project.number}
+                </div>
+
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
 
@@ -179,7 +200,30 @@ function App() {
                   ))}
                 </div>
 
-                <a href="#contact">View Project ↗</a>
+                <p className="project-status">
+                  {project.status === "Completed" ? "✓ " : "◷ "}
+                  {project.status}
+                </p>
+
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
               </article>
             ))}
           </div>
@@ -189,12 +233,14 @@ function App() {
           <div className="panel">
             <span className="section-label">03 / WHO I AM</span>
             <h2>About Me</h2>
+
             <p>
               I'm an aspiring Full Stack Developer
               passionate about technology, creative
               problem solving and building useful
               web experiences.
             </p>
+
             <p>
               Currently improving my skills in the
               MERN stack and working on real-world projects.
@@ -233,18 +279,37 @@ function App() {
           <div className="panel contact-panel" id="contact">
             <span className="section-label">05 / GET IN TOUCH</span>
             <h2>Let's Connect</h2>
+
             <p>Have an opportunity or project in mind?</p>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shihadiqbal50@gmail.com" target="_blank"
-  rel="noopener noreferrer">
-  ✉ Email Me ↗
-</a>
-            <a href="https://github.com/shihad-forge">⌘ GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/mohammed-shihad-a17820378/">in LinkedIn ↗</a>
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=shihadiqbal50@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ✉ Email Me ↗
+            </a>
+
+            <a
+              href="https://github.com/shihad-forge"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ⌘ GitHub ↗
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/mohammed-shihad-a17820378/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              in LinkedIn ↗
+            </a>
           </div>
         </section>
 
         <footer>
-          <p>© 2026 Shihad. Designed & Built with ♥</p>
+          <p>© 2027 Shihad. Designed & Built with ♥</p>
           <a href="#home">Back to Top ↑</a>
         </footer>
       </main>
